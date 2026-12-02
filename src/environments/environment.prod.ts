@@ -1,1 +1,1 @@
-﻿export const environment={production:true,apiUrl:"https://YOUR_BACKEND_HOST/api"};
+﻿export const environment={production:true,apiUrls:['http://44.197.89.3/api']};

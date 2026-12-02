@@ -1,1 +1,43 @@
-@import "@ionic/angular/css/core.css";@import "@ionic/angular/css/normalize.css";@import "@ionic/angular/css/structure.css";@import "@ionic/angular/css/typography.css";@import "@ionic/angular/css/display.css";@import "@ionic/angular/css/padding.css";@import "@ionic/angular/css/float-elements.css";@import "@ionic/angular/css/text-alignment.css";@import "@ionic/angular/css/text-transformation.css";@import "@ionic/angular/css/flex-utils.css";@import "@ionic/angular/css/palettes/dark.system.css";
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+html, body, ion-app {
+  background: #F0E9E6;
+  color: #2B2426;
+}
+
+ion-content {
+  --background: #F0E9E6;
+  --color: #2B2426;
+}
+
+ion-toolbar {
+  --background: #5A0F1B;
+  --color: #FFFFFF;
+}
+
+ion-toolbar ion-icon,
+ion-toolbar ion-button {
+  color: #FFFFFF;
+}
+
+ion-card {
+  --background: #F8F4F2;
+  color: #2B2426;
+}
+
+ion-input, ion-textarea, ion-select {
+  --color: #2B2426;
+  --placeholder-color: #66595B;
+  --placeholder-opacity: 1;
+}
+
+ion-button ion-icon { color: inherit; }

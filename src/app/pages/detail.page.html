@@ -1,1 +1,50 @@
-<ion-header><ion-toolbar><ion-buttons slot="start"><ion-back-button defaultHref="/home"></ion-back-button></ion-buttons><ion-title>Detalle</ion-title><ion-buttons slot="end"><ion-button color="danger" (click)="confirmDelete()"><ion-icon name="trash-outline" slot="icon-only"></ion-icon></ion-button></ion-buttons></ion-toolbar></ion-header><ion-content class="ion-padding"><ng-container *ngIf="item;else missing"><p class="kicker">{{item.code}}</p><h1>{{item.siteName}}</h1><ion-chip [color]="item.status==='Conforme'?'success':'danger'">{{item.status}}</ion-chip><ion-chip *ngIf="item.severity" color="warning">{{item.severity}}</ion-chip><ion-card><ion-card-content><div class="datum"><small>CATEGORÍA</small><b>{{item.typeName}}</b></div><div class="datum"><small>FECHA DE INSPECCIÓN</small><b>{{item.inspectedAt|date:'dd MMMM yyyy'}}</b></div><div class="datum" *ngIf="item.severity"><small>SEVERIDAD</small><b>{{item.severity}}</b></div><div class="datum"><small>OBSERVACIONES</small><b>{{item.observations||'Sin observaciones'}}</b></div><div class="datum"><small>SEGUIMIENTO</small><b>{{item.followUp?(item.followUp|date:'dd MMM yyyy'):'No requerido'}}</b></div></ion-card-content></ion-card><h2>Evidencia fotográfica</h2><div class="gallery"><img *ngFor="let p of item.photos" [src]="photoUrl(p.url)" (click)="zoom(p.url)"></div></ng-container><ng-template #missing><div class="empty"><h2>Registro no encontrado</h2><p>Puede que se haya eliminado.</p><ion-button (click)="back()">Volver al listado</ion-button></div></ng-template><ion-modal [isOpen]="!!large" (didDismiss)="large=''"><ng-template><ion-content class="zoom" (click)="large=''"><img [src]="photoUrl(large)"></ion-content></ng-template></ion-modal></ion-content>
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/home"></ion-back-button></ion-buttons>
+    <ion-title>Detalle</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="danger" aria-label="Eliminar inspección" (click)="confirmDelete()">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ng-container *ngIf="!loading && item; else state">
+    <p class="kicker">{{ item.code }}</p>
+    <h1>{{ item.siteName }}</h1>
+    <ion-chip [color]="item.status === 'Conforme' ? 'success' : 'danger'">{{ item.status }}</ion-chip>
+    <ion-chip *ngIf="item.severity" color="warning">{{ item.severity }}</ion-chip>
+    <ion-card><ion-card-content>
+      <div class="datum"><small>CATEGORÍA</small><b>{{ item.typeName }}</b></div>
+      <div class="datum"><small>FECHA DE INSPECCIÓN</small><b>{{ item.inspectedAt | date:'dd MMMM yyyy' }}</b></div>
+      <div class="datum" *ngIf="item.severity"><small>SEVERIDAD</small><b>{{ item.severity }}</b></div>
+      <div class="datum"><small>OBSERVACIONES</small><b>{{ item.observations || 'Sin observaciones' }}</b></div>
+      <div class="datum"><small>SEGUIMIENTO</small><b>{{ item.followUp ? (item.followUp | date:'dd MMM yyyy') : 'No requerido' }}</b></div>
+    </ion-card-content></ion-card>
+    <h2>Evidencia fotográfica</h2>
+    <div class="gallery">
+      <ng-container *ngFor="let photo of item.photos">
+        <img *ngIf="photoSource(photo.url)" [src]="photoSource(photo.url)" (error)="markPhotoFailed(photo.url)" (click)="zoom(photo.url)">
+        <div class="photo-unavailable" *ngIf="hasPhotoFailed(photo.url)">No se pudo cargar esta fotografía</div>
+        <div class="photo-unavailable" *ngIf="!photoSource(photo.url) && !hasPhotoFailed(photo.url)">Cargando fotografía…</div>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <ng-template #state>
+    <div class="empty" *ngIf="loading">
+      <ion-spinner name="crescent"></ion-spinner><p>Cargando inspección…</p>
+    </div>
+    <div class="empty" *ngIf="!loading">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <h2>{{ loadError }}</h2>
+      <p>La inspección no se eliminó. Puedes volver al listado e intentarlo otra vez.</p>
+      <ion-button (click)="back()">Volver al listado</ion-button>
+    </div>
+  </ng-template>
+
+  <ion-modal [isOpen]="!!large" (didDismiss)="large = ''">
+    <ng-template><ion-content class="zoom" (click)="large = ''"><img [src]="large"></ion-content></ng-template>
+  </ion-modal>
+</ion-content>

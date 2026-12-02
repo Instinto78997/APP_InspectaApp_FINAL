@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/home"></ion-back-button></ion-buttons>
+    <ion-title>Mi perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="profile-page">
+  <div class="profile-loading" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando tu perfil…</p>
+  </div>
+  <main class="profile-shell" *ngIf="!loading">
+    <section class="profile-heading">
+      <p class="kicker">CUENTA DEL INSPECTOR</p>
+      <h1>Tu perfil</h1>
+      <p>Consulta y actualiza tus datos de inspector.</p>
+    </section>
+    <ion-card class="profile-card">
+      <ion-card-content>
+        <div class="profile-summary">
+          <div class="avatar">{{ (data.fullName || 'I').slice(0, 1).toUpperCase() }}</div>
+          <div><strong>{{ data.fullName || 'Inspector' }}</strong><span>{{ data.role || 'Inspector de campo' }}</span></div>
+        </div>
+        <form #form="ngForm" (ngSubmit)="save()">
+          <ion-label for="profile-name">Nombre completo</ion-label>
+          <ion-input id="profile-name" name="fullName" [(ngModel)]="data.fullName" required minlength="3"></ion-input>
+          <ion-label for="profile-phone">Teléfono</ion-label>
+          <ion-input id="profile-phone" name="phone" [(ngModel)]="data.phone" required type="tel"></ion-input>
+          <ion-label for="profile-role">Cargo</ion-label>
+          <ion-input id="profile-role" name="role" [(ngModel)]="data.role" required></ion-input>
+          <ion-label for="profile-zone">Zona asignada</ion-label>
+          <ion-input id="profile-zone" name="zone" [(ngModel)]="data.zone" required></ion-input>
+          <ion-label for="profile-email">Correo electrónico</ion-label>
+          <ion-input id="profile-email" name="email" [value]="data.email" readonly></ion-input>
+          <ion-label for="profile-student-id">Carné</ion-label>
+          <ion-input id="profile-student-id" name="studentId" [value]="data.studentId" readonly></ion-input>
+          <ion-button expand="block" type="submit" [disabled]="form.invalid">Guardar perfil</ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+    <ion-button class="logout-button" expand="block" fill="outline" color="danger" (click)="logout()">Cerrar sesión</ion-button>
+  </main>
+</ion-content>
