@@ -1,9 +1,9 @@
-# InspectaApp
+﻿# InspectaApp
 Aplicación móvil de inspecciones con evidencia. Ionic, Angular standalone, TypeScript y Capacitor.
 
 Inspector: Henry Menendez. Carné: 202302200. Sufijo del código: 2200.
 API local: http://192.168.1.163:3000/api. Si cambia la IP Wi-Fi de esta PC, actualiza src/environments/environment.ts.
-Cuenta demo: henry@inspecta.app / Inspecta2026!
+Acceso local: consulta SEED_EMAIL y SEED_PASSWORD en Backend/.env.
 
 ## Ejecutar
 1. Inicia PostgreSQL y el backend desde la carpeta Backend (npm run dev).
