@@ -1,0 +1,2 @@
+import {inject} from '@angular/core';import {CanActivateFn,Router} from '@angular/router';import {from,map} from 'rxjs';import {AuthService} from './services/auth.service';
+export const authGuard:CanActivateFn=()=>{const auth=inject(AuthService),router=inject(Router);return from(auth.token()).pipe(map(token=>token?true:router.createUrlTree(['/login'])))}
